@@ -12,23 +12,23 @@
 class Sensei < Formula
   desc "AI development intelligence — CLI, daemon, and MCP server"
   homepage "https://github.com/sensei-hq/sensei"
-  version "0.27.0"
+  version "0.27.1"
 
   # Release archives built by GitHub Actions (release-daemon.yml).
   # Each tarball contains a single directory named after the artifact
   # (e.g. sensei-macos-arm64/) holding senseid, sensei, and sensei-mcp.
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/sensei-hq/sensei/releases/download/v#{version}/sensei-macos-arm64.tar.gz"
-    sha256 "2693b75bd551fdd91352d0a260ebcfb2cddb85109be30fe840a45e4a9afc818f"
+    sha256 "5d3177f1bca80a655bc9288d08d592eeb15cf916c69811791db0f93d3027ceb9"
   elsif OS.mac? && Hardware::CPU.intel?
     url "https://github.com/sensei-hq/sensei/releases/download/v#{version}/sensei-macos-x86_64.tar.gz"
-    sha256 "222f9009bbaf12268258eb734ed6d24216a57b6eb9717f36d4bdc0854bf1361d"
+    sha256 "496f5474289cb3bab3c741f0856d88f53b17024ef62de9a8cc6d352327dfe09d"
   elsif OS.linux? && Hardware::CPU.arm?
     url "https://github.com/sensei-hq/sensei/releases/download/v#{version}/sensei-linux-arm64.tar.gz"
-    sha256 "886aac7386bba70da692f2360734c6ad5d2e81eff23da4ffa320107cf3fd4b8b"
+    sha256 "710d54a809355c6b05b5960cfd76d7b9fabb53d1ef0a38531690bf6567fbcf51"
   else
     url "https://github.com/sensei-hq/sensei/releases/download/v#{version}/sensei-linux-x86_64.tar.gz"
-    sha256 "1313eef1be1fb98b6a38d5ef0c14dffe1521347016be3a1d53d3b2c436a1dc2b"
+    sha256 "696532b7089249e6eb582bdd1aa098a9630282eb06b3644d98e3ee06040679e4"
   end
 
   # HEAD path: build from source on `main`.
