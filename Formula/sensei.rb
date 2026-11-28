@@ -1,66 +1,43 @@
 # Homebrew formula for the Sensei CLI tools.
 # Installs: senseid (daemon), sensei (CLI), sensei-mcp (MCP server)
 #
-# Two install paths:
-#   brew install sensei-hq/tap/sensei          # released artefacts (default)
-#   brew install --HEAD sensei-hq/tap/sensei   # build from main branch source
+#   brew install sensei-hq/tap/sensei
 #
-# The HEAD path is the fallback when no release has been tagged yet (404 on
-# the tarball URL). Build invocation goes through `make crates-release` so
-# the formula and `make install-release` share one cargo invocation.
+# Binaries come from the public, binaries-only sensei-hq/sensei-releases repo.
+# The source repo is private, so there is no --HEAD (source) install (#538);
+# developers build with `make install`.
 
 class Sensei < Formula
   desc "AI development intelligence — CLI, daemon, and MCP server"
-  homepage "https://github.com/sensei-hq/sensei"
-  version "0.28.1"
+  homepage "https://sensei-hq.com/sensei"
+  version "0.28.2"
 
-  # Release archives built by GitHub Actions (release-daemon.yml).
+  # Release archives built by GitHub Actions (release.yml).
   # Each tarball contains a single directory named after the artifact
   # (e.g. sensei-macos-arm64/) holding senseid, sensei, and sensei-mcp.
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/sensei-hq/sensei/releases/download/v#{version}/sensei-macos-arm64.tar.gz"
-    sha256 "d810be70b31f1cdfa83e92e29ab62d63ed210ce2652497828804c97c19334b9c"
+    url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-macos-arm64.tar.gz"
+    sha256 "b41fbebde1d1ff202c7aa35c8ba18a3e5f0db4163d98a113972ba4d72f9e5f3e"
   elsif OS.mac? && Hardware::CPU.intel?
-    url "https://github.com/sensei-hq/sensei/releases/download/v#{version}/sensei-macos-x86_64.tar.gz"
-    sha256 "6c4513d69478fce50281735fb7d6a26715bb2f02177cbf85ae99cd31767e7bab"
+    url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-macos-x86_64.tar.gz"
+    sha256 "717c09cbdd238a4e61a2d5a1e8ba66121eaa7fc2c0cd658587b20715239eefd5"
   elsif OS.linux? && Hardware::CPU.arm?
-    url "https://github.com/sensei-hq/sensei/releases/download/v#{version}/sensei-linux-arm64.tar.gz"
-    sha256 "b6ac95e33ec13f75ebfb9dcf8c08d1ae34f283c99cc9a7a917860b1c9704ddff"
+    url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-linux-arm64.tar.gz"
+    sha256 "76d551696a2f7520c8aadad316acc6d1f48079f5b2fc1101d6a382d3b21d4206"
   else
-    url "https://github.com/sensei-hq/sensei/releases/download/v#{version}/sensei-linux-x86_64.tar.gz"
-    sha256 "2d2d2f61a77494618900464493560e6158446ef877784b5c0910c1aa1f58b138"
+    url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-linux-x86_64.tar.gz"
+    sha256 "6439b0ffb3c5074b4187a88f1d4854bd7fd76491154e9169dd5aa4ebcf588cdd"
   end
 
-  # HEAD path: build from source on `main`.
-  # SSH (not HTTPS) so the private sensei-hq/sensei repo can be cloned via
-  # the developer's existing GitHub SSH key — HTTPS would prompt for
-  # username/password and hang brew bundle.
-  # `using: :git` forces the git download strategy — brew only auto-detects
-  # git from `.git`-suffixed HTTPS URLs, not from SSH-style URLs.
-  head "git@github.com:sensei-hq/sensei.git", branch: "main", using: :git
-
-  # Build-time deps are only consulted on the HEAD branch (source build).
-  depends_on "rust" => :build
-  depends_on "make" => :build
   # Runtime dep — sensei pins postgresql@17 so dev and prod use the same major.
   depends_on "postgresql@17"
 
   def install
-    if build.head?
-      # HEAD path: reuse `make crates-release` so this formula and
-      # `make install-release` share one cargo invocation.
-      system "make", "crates-release"
-      bin.install "target/release/senseid"
-      bin.install "target/release/sensei"
-      bin.install "target/release/sensei-mcp"
-    else
-      # Release-tarball path: binaries live inside the platform-specific
-      # subdirectory inside the tarball.
-      arch_dir = Dir["*/"].first || ""
-      bin.install "#{arch_dir}sensei"
-      bin.install "#{arch_dir}senseid"
-      bin.install "#{arch_dir}sensei-mcp"
-    end
+    # Binaries live in the platform-specific subdirectory inside the tarball.
+    arch_dir = Dir["*/"].first || ""
+    bin.install "#{arch_dir}sensei"
+    bin.install "#{arch_dir}senseid"
+    bin.install "#{arch_dir}sensei-mcp"
 
     # Adhoc codesign on macOS so the Tauri sidecar can spawn them.
     # (macOS Sequoia Code Signing Monitor at level 2 requires this.)
