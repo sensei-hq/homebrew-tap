@@ -17,7 +17,7 @@ class SenseiRelay < Formula
   depends_on :macos
 
   url "https://github.com/sensei-hq/sensei-relay-releases/releases/download/v#{version}/sensei-relay-macos-arm64.tar.gz"
-  sha256 "39d94cfc6f7462e90a3b30cbbeb42fe28264e8d38c5ef4d33f76682e5f088c7e"
+  sha256 "fade01d03f96233a461965ff1ebd11087b110282a31cedac716628589a32e846"
 
   # Runtime dep — relayd needs a reachable Postgres; a local one keeps
   # `relayd configure` to localhost working out of the box.
