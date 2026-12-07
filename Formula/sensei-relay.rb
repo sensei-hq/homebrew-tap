@@ -11,13 +11,13 @@
 class SenseiRelay < Formula
   desc "Relay service — fleet daemon and CLI for running agents across machines"
   homepage "https://github.com/sensei-hq/relay"
-  version "0.1.0"
+  version "0.1.1"
 
   depends_on arch: :arm64
   depends_on :macos
 
   url "https://github.com/sensei-hq/sensei-relay-releases/releases/download/v#{version}/sensei-relay-macos-arm64.tar.gz"
-  sha256 "517a77f5a237080bb09d9cf02d728a3922f93d9972c2777902fa15783e37f088"
+  sha256 "39d94cfc6f7462e90a3b30cbbeb42fe28264e8d38c5ef4d33f76682e5f088c7e"
 
   # Runtime dep — relayd needs a reachable Postgres; a local one keeps
   # `relayd configure` to localhost working out of the box.
