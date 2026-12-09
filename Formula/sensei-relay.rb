@@ -1,5 +1,5 @@
 # Homebrew formula for the Relay service.
-# Installs: relayd (service daemon), relay (fleet CLI)
+# Installs: relayd (service daemon), relay (fleet CLI), relay-mcp (lane MCP server)
 #
 #   brew install sensei-hq/tap/sensei-relay
 #
@@ -11,13 +11,13 @@
 class SenseiRelay < Formula
   desc "Relay service — fleet daemon and CLI for running agents across machines"
   homepage "https://github.com/sensei-hq/relay"
-  version "0.1.1"
+  version "0.1.2"
 
   depends_on arch: :arm64
   depends_on :macos
 
   url "https://github.com/sensei-hq/sensei-relay-releases/releases/download/v#{version}/sensei-relay-macos-arm64.tar.gz"
-  sha256 "fade01d03f96233a461965ff1ebd11087b110282a31cedac716628589a32e846"
+  sha256 "ec372080e7e56aa5fc036261b8951d96dbd932f6067675d878615b23f512adb8"
 
   # Runtime dep — relayd needs a reachable Postgres; a local one keeps
   # `relayd configure` to localhost working out of the box.
@@ -28,10 +28,11 @@ class SenseiRelay < Formula
     arch_dir = Dir["*/"].first || ""
     bin.install "#{arch_dir}relay"
     bin.install "#{arch_dir}relayd"
+    bin.install "#{arch_dir}relay-mcp"
 
     # Adhoc codesign on macOS (Sequoia Code Signing Monitor wants this).
     if OS.mac?
-      %w[relayd relay].each do |name|
+      %w[relayd relay relay-mcp].each do |name|
         system "codesign", "--sign", "-", "--options", "runtime", "--force",
                bin/name
       end
@@ -53,7 +54,7 @@ class SenseiRelay < Formula
 
   def caveats
     <<~EOS
-      Installed relayd (port 7745) and the relay CLI.
+      Installed relayd (port 7745), the relay CLI, and relay-mcp.
 
       Configure first (the daemon refuses to boot without a database):
 
@@ -71,5 +72,6 @@ class SenseiRelay < Formula
 
   test do
     system "#{bin}/relayd", "--version"
+    assert_path_exists bin/"relay-mcp"
   end
 end
