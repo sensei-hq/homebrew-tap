@@ -7,11 +7,11 @@
 #   brew install --cask sensei-hq/tap/senseihq
 
 cask "senseihq" do
-  version "0.28.2"
+  version "0.29.1"
 
   # Universal binary — runs natively on both Apple Silicon and Intel
   url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/Sensei_#{version}_universal.dmg"
-  sha256 "323cc4a387bc54aa1b8e4cd42571873d1e01a78b94454352645c2a15dd09e5fe"
+  sha256 "4e02eea52c42abf24ec9b1942638c923dad1be90122885ea4b03fc5bc0d02049"
 
   name "Sensei"
   desc "AI development intelligence desktop app"
