@@ -10,27 +10,32 @@
 class Sensei < Formula
   desc "AI development intelligence — CLI, daemon, and MCP server"
   homepage "https://sensei-hq.com/sensei"
-  version "0.29.14"
+  version "0.30.0"
 
   # Release archives built by GitHub Actions (release.yml).
   # Each tarball contains a single directory named after the artifact
   # (e.g. sensei-macos-arm64/) holding senseid, sensei, and sensei-mcp.
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-macos-arm64.tar.gz"
-    sha256 "e4ad92c03373d2f8789b54f08bfbc74206b4efd9fd7b693c9435cff35d878dfd"
+    sha256 "8deb9614572a52e37c2453d5a4130ff4f0ee72a4c498db8cb929a07f5510b0a1"
   elsif OS.mac? && Hardware::CPU.intel?
     url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-macos-x86_64.tar.gz"
-    sha256 "eddda54b566e081a4313f1317f18aea7011dcfb78fce23189ec58ca4ce5277d6"
+    sha256 "c8238ad71b9092f48c3651c8495a8bae73b2cc06971a48094f46db5821718824"
   elsif OS.linux? && Hardware::CPU.arm?
     url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-linux-arm64.tar.gz"
-    sha256 "3a5fd54c87303d7ef5205f5203baf97ee8db3d1603586fc328a4099231998a8e"
+    sha256 "9575bfab5bb08f60506e4e6b05e993db335c42bb887c0762b8f5f9559b69d5c4"
   else
     url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-linux-x86_64.tar.gz"
-    sha256 "1c7e4d26fb3b4f00bbbfe4fc26f9e90f677ecd49d2b1b5b3ef1de7048d9c2e36"
+    sha256 "1963aabf89c4209e96a2d7f4b3ce8e79669a84c595332ed246298fc93f587ac2"
   end
 
-  # Runtime dep — sensei pins postgresql@17 so dev and prod use the same major.
-  depends_on "postgresql@17"
+  # Runtime dep — sensei requires PostgreSQL >= 17; bootstrap selects the
+  # newest installed major >= 17 (or starts the running one). 19 is the
+  # fresh-install pin: Homebrew's current latest major, which the pgvector
+  # formula builds for. Bump deliberately per release — tracking the
+  # unversioned formula here would flip majors on `brew upgrade` and
+  # orphan the data directory.
+  depends_on "postgresql@19"
 
   def install
     # Binaries live in the platform-specific subdirectory inside the tarball.
