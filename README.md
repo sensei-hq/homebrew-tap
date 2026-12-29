@@ -27,7 +27,7 @@ brew services start sensei-hq/tap/sensei
 ## Install the desktop app
 
 ```sh
-brew install --cask sensei-hq/tap/sensei-app
+brew install --cask sensei-hq/tap/senseihq
 ```
 
 ## Build flavors
@@ -51,7 +51,7 @@ The first run of the daemon installs missing prerequisites (`postgresql@17`,
 | Formula | Description |
 |---------|-------------|
 | [`Formula/sensei.rb`](Formula/sensei.rb) | CLI + daemon binaries |
-| [`Casks/sensei-app.rb`](Casks/sensei-app.rb) | macOS desktop app |
+| [`Casks/senseihq.rb`](Casks/senseihq.rb) | macOS desktop app |
 
 ## Updating
 
