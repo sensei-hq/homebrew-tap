@@ -10,23 +10,23 @@
 class Sensei < Formula
   desc "AI development intelligence — CLI, daemon, and MCP server"
   homepage "https://sensei-hq.com/sensei"
-  version "0.31.2"
+  version "0.31.3"
 
   # Release archives built by GitHub Actions (release.yml).
   # Each tarball contains a single directory named after the artifact
   # (e.g. sensei-macos-arm64/) holding senseid, sensei, and sensei-mcp.
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-macos-arm64.tar.gz"
-    sha256 "df2db54a118b27ff2a49cf53719cdbc3c62e2920d0f5268d2cb9eb76f1adefae"
+    sha256 "a21a88a9b6f8c71188bf2c2a7a611befd384d5a0680829cf5883456a3065bbfc"
   elsif OS.mac? && Hardware::CPU.intel?
     url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-macos-x86_64.tar.gz"
-    sha256 "0fd48a601f23666e661751d6cecd04f868d4e5770e4a31f40833579b6e3e9027"
+    sha256 "ee9ffb3e3eb6d75bc854bcc59e739f40d9b108564ca07f38e73a03c4db1a9dc2"
   elsif OS.linux? && Hardware::CPU.arm?
     url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-linux-arm64.tar.gz"
-    sha256 "5c26f355c1d787df00b4f1362d466c921a769832ffc876654f5be58aa95a5ee9"
+    sha256 "668a986e8763e1701b656f678238cf8a5ffa50a0711c8fd2acfc5086295a7a17"
   else
     url "https://github.com/sensei-hq/sensei-releases/releases/download/v#{version}/sensei-linux-x86_64.tar.gz"
-    sha256 "f44f8d49af3e6a6bf842f53223f9d0076843e36cbec249210da6b9b85b57faad"
+    sha256 "45ed9ed37236c5216fd14349fabe46c7984921cd848ff0a0d0d78b05c5c0011d"
   end
 
   # Runtime dep — sensei requires PostgreSQL >= 17; bootstrap selects the
@@ -43,6 +43,10 @@ class Sensei < Formula
     bin.install "#{arch_dir}sensei"
     bin.install "#{arch_dir}senseid"
     bin.install "#{arch_dir}sensei-mcp"
+    # Signed release-toggle manifest (#135): the daemon reads it from the
+    # executable's own directory (keg bin/), so it must install beside the
+    # binaries — bin.install lands it there.
+    bin.install "#{arch_dir}toggles.manifest.json"
 
     # Adhoc codesign on macOS so the Tauri sidecar can spawn them.
     # (macOS Sequoia Code Signing Monitor at level 2 requires this.)
